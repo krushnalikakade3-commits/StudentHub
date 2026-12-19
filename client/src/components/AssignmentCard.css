@@ -1,0 +1,238 @@
+.assignment-card {
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.assignment-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  border-color: #d9dcf7;
+}
+
+.assignment-card.is-completed {
+  background: #fbfcff;
+  opacity: 0.88;
+}
+
+.assignment-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.assignment-toggle-btn {
+  margin-top: 2px;
+  border: none;
+  background: transparent;
+  padding: 2px;
+  color: var(--text-light);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.assignment-toggle-btn:hover:not(:disabled) {
+  color: var(--primary);
+  transform: scale(1.08);
+}
+
+.assignment-toggle-btn.is-checked {
+  color: var(--mint-text);
+}
+
+.assignment-toggle-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.assignment-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assignment-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.assignment-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.assignment-card.is-completed .assignment-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.assignment-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assignment-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.priority-high {
+  background: var(--pastel-rose);
+  color: var(--rose-text);
+}
+
+.priority-medium {
+  background: var(--pastel-amber);
+  color: var(--amber-text);
+}
+
+.priority-low {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.status-pending {
+  background: var(--pastel-lavender);
+  color: var(--lavender-text);
+}
+
+.status-completed {
+  background: var(--pastel-mint);
+  color: var(--mint-text);
+}
+
+.status-overdue {
+  background: var(--pastel-rose);
+  color: var(--rose-text);
+}
+
+.assignment-description {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  word-break: break-word;
+}
+
+.assignment-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.assignment-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.assignment-meta-chip.is-overdue-text {
+  color: var(--rose-text);
+  font-weight: 600;
+}
+
+.assignment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.icon-action-btn:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #d6d9fb;
+}
+
+.icon-action-btn.is-delete:hover:not(:disabled) {
+  background: var(--pastel-rose);
+  color: var(--rose-text);
+  border-color: #fecdd3;
+}
+
+.icon-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.delete-confirm-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.delete-confirm-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rose-text);
+  margin-right: 2px;
+}
+
+.action-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.action-btn-danger {
+  background: var(--rose-text);
+  color: #ffffff;
+}
+
+.action-btn-ghost {
+  background: var(--bg-app);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .assignment-card {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .assignment-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+}

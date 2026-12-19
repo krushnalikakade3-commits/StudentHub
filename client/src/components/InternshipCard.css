@@ -1,0 +1,232 @@
+.internship-card {
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.internship-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  border-color: #d9dcf7;
+}
+
+.internship-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.internship-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--blue-soft));
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.internship-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.internship-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.internship-heading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.internship-role {
+  font-size: 1.03rem;
+  font-weight: 600;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.internship-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  word-break: break-word;
+}
+
+.internship-status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.internship-status-badge.status-applied {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.internship-status-badge.status-interview {
+  background: var(--pastel-amber);
+  color: var(--amber-text);
+}
+
+.internship-status-badge.status-selected {
+  background: var(--pastel-mint);
+  color: var(--mint-text);
+}
+
+.internship-status-badge.status-rejected {
+  background: var(--pastel-rose);
+  color: var(--rose-text);
+}
+
+.internship-notes {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  word-break: break-word;
+}
+
+.internship-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.internship-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.internship-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  transition: background var(--transition), color var(--transition);
+}
+
+.internship-link-chip:hover {
+  background: var(--bg-hover);
+  color: var(--primary-dark);
+}
+
+.internship-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.internship-icon-action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.internship-icon-action-btn:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #d6d9fb;
+}
+
+.internship-icon-action-btn.is-delete:hover:not(:disabled) {
+  background: var(--pastel-rose);
+  color: var(--rose-text);
+  border-color: #fecdd3;
+}
+
+.internship-icon-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.internship-delete-confirm-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.internship-delete-confirm-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rose-text);
+  margin-right: 2px;
+}
+
+.internship-action-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.internship-action-btn-danger {
+  background: var(--rose-text);
+  color: #ffffff;
+}
+
+.internship-action-btn-ghost {
+  background: var(--bg-app);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.internship-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .internship-card {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .internship-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+}

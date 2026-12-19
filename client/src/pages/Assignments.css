@@ -1,0 +1,241 @@
+.assignments-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.assignments-header {
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f6ff 100%);
+}
+
+.assignments-header-text h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.assignments-header-text p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.assignments-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.assignments-summary-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.summary-pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.summary-pill.is-pending {
+  background: var(--pastel-amber);
+  color: var(--amber-text);
+}
+
+.summary-pill.is-completed {
+  background: var(--pastel-mint);
+  color: var(--mint-text);
+}
+
+.assignments-toolbar {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar-search {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fafbfe;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.toolbar-search:focus-within {
+  background: var(--bg-surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.toolbar-search-icon {
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+
+.toolbar-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.toolbar-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar-filters select,
+.toolbar-sort select {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fafbfe;
+  padding: 0 12px;
+  font-size: 0.86rem;
+  color: var(--text-main);
+  outline: none;
+}
+
+.toolbar-filters select:focus,
+.toolbar-sort:focus-within {
+  border-color: var(--primary);
+}
+
+.toolbar-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fafbfe;
+}
+
+.toolbar-sort-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.toolbar-sort select {
+  border: none;
+  background: transparent;
+  height: auto;
+  padding: 0;
+}
+
+.btn-reset-filters {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-reset-filters:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.assignments-error-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.assignments-error-row .error-banner {
+  flex: 1;
+}
+
+.assignments-loading,
+.assignments-empty {
+  padding: 46px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.assignments-empty-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--blue-soft));
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.assignments-empty h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.assignments-empty p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 420px;
+}
+
+.assignments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .assignments-header {
+    padding: 18px;
+  }
+
+  .toolbar-filters {
+    width: 100%;
+  }
+
+  .toolbar-filters select,
+  .toolbar-sort {
+    flex: 1 1 calc(50% - 10px);
+  }
+}
+
+@media (max-width: 480px) {
+  .toolbar-filters select,
+  .toolbar-sort,
+  .btn-reset-filters {
+    flex: 1 1 100%;
+  }
+}
